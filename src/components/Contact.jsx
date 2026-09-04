@@ -188,7 +188,7 @@ function Contact() {
             {[
               { icon: "📍", title: "Asukoht", text: "Võru, Eesti" },
               { icon: "📞", title: "Telefon", text: "58530404", link: "tel:+372 58530404" },
-              { icon: "✉️", title: "E-post", text: "nutifix.info@gmail.com", link: "mailto:nutifix.info@gmail.com" }
+              { icon: "✉️", title: "E-post", text: "info@nutifix.ee", link: "mailto:nutifix.info@gmail.com" }
             ].map((item, index) => (
               <a 
                 key={index}
