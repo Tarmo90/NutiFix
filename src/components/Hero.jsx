@@ -123,7 +123,7 @@ function Hero() {
             <h1
               className="relative text-3xl sm:text-4xl md:text-4xl lg:text-6xl font-bold mb-4 sm:mb-6 max-w-5xl mx-auto leading-tight tracking-tight bg-gradient-to-r from-blue-400 via-cyan-300 to-purple-400 bg-clip-text text-transparent"
             >
-              Arvutite ja mobiilide remont Võrus
+              Telefonide ja arvutite remont Võrus
             </h1>
           </SlideIn>
 
@@ -145,7 +145,7 @@ function Hero() {
             </SlideIn>
             <SlideIn direction="right" delay={0.3} className="w-full md:w-auto">
               <a href="tel:+37258530404" className="px-5 sm:px-8 py-3.5 sm:py-4 border-2 border-white text-white rounded-xl font-bold text-base sm:text-lg md:text-xl transition-all duration-300 hover:bg-white hover:text-slate-900 hover:scale-105 relative overflow-hidden inline-block w-full md:w-auto">
-                Helista: 5853 30404
+                Helista: +372 5853 0404
               </a>
             </SlideIn>
           </div>
