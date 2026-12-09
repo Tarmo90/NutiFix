@@ -81,6 +81,7 @@ function Contact() {
         method: 'POST',
         headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          subject: `Uus broneering NutiFixi kodulehelt – ${formData.name}`,
           name: formData.name,
           phone: formData.phone,
           email: formData.email,
