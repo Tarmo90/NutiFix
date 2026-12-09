@@ -10,6 +10,12 @@ function Footer({ onOpenLegal }) {
           </div>
 
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+            <a href="/telefoni-remont-vorus/" className="text-slate-400 hover:text-white transition-colors duration-300">
+              Telefoni remont Võrus
+            </a>
+            <a href="/arvuti-remont-vorus/" className="text-slate-400 hover:text-white transition-colors duration-300">
+              Arvuti remont Võrus
+            </a>
             <a
               href="https://www.facebook.com/profile.php?id=61593277231244"
               target="_blank"
