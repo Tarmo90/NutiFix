@@ -1,25 +1,20 @@
 import { useState, useEffect } from 'react'
 
 const NAV = [
-  { label: 'Diagnostika', href: '#diag' },
   { label: 'Hinnakiri', href: '#pricing' },
   { label: 'Pakkumine', href: '#quote' },
-  { label: 'Miks Nutifix?', href: '#why-us' },
   { label: 'KKK', href: '#faq' },
-  { label: 'Staatus', href: '#status' },
   { label: 'Kontakt', href: '#contact' },
 ]
 
 function Header() {
   const [isOpen, setIsOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
   const [progress, setProgress] = useState(0)
   const [active, setActive] = useState('')
 
   useEffect(() => {
     const sections = NAV.map((item) => document.querySelector(item.href)).filter(Boolean)
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
       const height = document.documentElement.scrollHeight - window.innerHeight
       setProgress(height > 0 ? Math.min(100, (window.scrollY / height) * 100) : 0)
       const marker = window.scrollY + window.innerHeight * 0.35
@@ -40,13 +35,9 @@ function Header() {
 
   return (
     <header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled 
-          ? 'bg-slate-900/80 backdrop-blur-md shadow-lg' 
-          : 'bg-transparent'
-      }`}
+      className="fixed top-0 left-0 right-0 z-50 bg-transparent backdrop-blur-md transition-all duration-500"
     >
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex justify-between items-center">
+      <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex justify-between items-center">
 
         {/* VASAKUL — logo */}
         <button
@@ -61,13 +52,15 @@ function Header() {
         </button>
 
         {/* PAREMAL — navigatsioon */}
-        <nav className="hidden lg:flex items-center gap-4 xl:gap-6">
+        <nav className="hidden lg:flex absolute left-1/2 -translate-x-1/2 items-center gap-4 xl:gap-6">
           {NAV.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className={`relative text-sm font-medium transition-colors duration-300 py-1 ${
-                active === item.href ? 'text-white' : 'text-white/70 hover:text-white'
+              className={`relative text-base font-medium transition-colors duration-300 py-1 ${
+                active === item.href
+                  ? 'text-white font-semibold'
+                  : 'text-white/80 hover:text-white'
               }`}
             >
               {item.label}
@@ -77,6 +70,14 @@ function Header() {
             </a>
           ))}
         </nav>
+
+        {/* Üks selge tegevus: broneerimine */}
+        <a
+          href="#contact"
+          className="hidden lg:inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-2 text-sm font-bold text-white transition-transform duration-300 hover:scale-105"
+        >
+          Broneeri aeg
+        </a>
 
         {/* Mobile menu button */}
         <button
@@ -92,7 +93,7 @@ function Header() {
 
       {/* Mobile nav */}
       <div className={`lg:hidden overflow-hidden transition-all duration-500 ${isOpen ? 'max-h-[420px]' : 'max-h-0'}`}>
-        <nav className="bg-slate-900/95 backdrop-blur-md px-4 pb-3 pt-1 space-y-1">
+        <nav className="bg-slate-900/60 backdrop-blur-sm px-4 pb-3 pt-1 space-y-1">
           {NAV.map((item) => (
             <a
               key={item.href}

@@ -6,18 +6,18 @@ import { sendQuote, serviceForQuoteLabel } from '../quoteBridge'
 // NutiFix pärast tasuta diagnostikat.
 
 const OPTIONS = [
-  { group: 'Telefon', label: 'Ekraani vahetus (LCD)', price: 89, note: 'LCD-paneel, enamikul mudelitel' },
-  { group: 'Telefon', label: 'Ekraani vahetus (OLED)', price: 149, note: 'OLED / AMOLED paneel' },
-  { group: 'Telefon', label: 'Aku vahetus', price: 55, note: 'Originaal või kvaliteetne analoog' },
-  { group: 'Arvuti', label: 'Põhipakett', price: 35, note: 'Tuvastamine, puhastus, termopasta' },
-  { group: 'Arvuti', label: 'Hoolduspakett', price: 60, note: ' + SSD kontroll ja kiirendamine' },
-  { group: 'Arvuti', label: 'Täispakett', price: 90, note: ' + süsteemi optimeerimine ja varundus' },
-  { group: 'Arvuti', label: 'Sülearvuti ekraan', price: 95, note: 'standardne 14–15,6″ paneel' },
-  { group: 'Kettad', label: 'HDD → SSD uuendus', price: 40, note: ' + SSD hind, andmete ülekandega' },
-  { group: 'Kettad', label: 'Andmete päästmine', price: 150, note: 'Vigaselt kettalt, 150–350 €' },
-  { group: 'Tugi', label: 'IT kiirabi (kohapeal)', price: 35, note: 'Tunnihind Võrus' },
-  { group: 'Tugi', label: 'Kaugabi', price: 25, note: 'Tunnihind' },
-  { group: 'Tugi', label: 'Windowsi paigaldus', price: 50, note: 'Puhas paigaldus' },
+  { group: 'Telefon', label: 'Ekraani vahetus (LCD)', price: 69, note: 'LCD-paneel, enamikul mudelitel' },
+  { group: 'Telefon', label: 'Ekraani vahetus (OLED)', price: 119, note: 'OLED / AMOLED paneel' },
+  { group: 'Telefon', label: 'Aku vahetus', price: 45, note: 'Originaal või kvaliteetne analoog' },
+  { group: 'Arvuti', label: 'Põhipakett', price: 30, note: 'Tuvastamine, puhastus, termopasta' },
+  { group: 'Arvuti', label: 'Hoolduspakett', price: 50, note: ' + SSD kontroll ja kiirendamine' },
+  { group: 'Arvuti', label: 'Täispakett', price: 75, note: ' + süsteemi optimeerimine ja varundus' },
+  { group: 'Arvuti', label: 'Sülearvuti ekraan', price: 85, note: 'standardne 14–15,6″ paneel' },
+  { group: 'Kettad', label: 'HDD → SSD uuendus', price: 35, note: ' + SSD hind, andmete ülekandega' },
+  { group: 'Kettad', label: 'Andmete päästmine', price: 120, note: 'Vigaselt kettalt, 120–300 €' },
+  { group: 'Tugi', label: 'IT kiirabi (kohapeal)', price: 30, note: 'Tunnihind Võrus' },
+  { group: 'Tugi', label: 'Kaugabi', price: 20, note: 'Tunnihind' },
+  { group: 'Tugi', label: 'Windowsi paigaldus', price: 40, note: 'Puhas paigaldus' },
 ]
 
 const GROUPS = ['Kõik', 'Telefon', 'Arvuti', 'Kettad', 'Tugi']
@@ -26,11 +26,14 @@ function smartRound(value) {
   return Math.round(value / 5) * 5
 }
 
-function SmartQuote() {
+function SmartQuote({ compact = false }) {
   const [group, setGroup] = useState('Kõik')
   const [selected, setSelected] = useState([])
   const [timeline, setTimeline] = useState('standard')
   const [device, setDevice] = useState('')
+  // Hinnakiri on pikk: näitame korraga nelja levinumat valikut, ülejäänud
+  // avanevad nupuga, et leht ei muutuks hindade loendiks.
+  const [showAllOptions, setShowAllOptions] = useState(false)
 
   const visible = useMemo(
     () => (group === 'Kõik' ? OPTIONS : OPTIONS.filter((o) => o.group === group)),
@@ -81,18 +84,20 @@ function SmartQuote() {
   }
 
   return (
-    <section id="quote" className="nf-quote-section relative">
+    <section id={compact ? undefined : 'quote'} className={`nf-quote-section relative ${compact ? 'nf-compact' : ''}`}>
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-8 sm:mb-12">
-          <div className="nf-eyebrow">INTERAKTIIVNE</div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-3">
-            Koosta oma remondipakkumine
-          </h2>
-          <p className="text-blue-200 text-sm sm:text-base md:text-lg max-w-2xl mx-auto">
-            Vali teenused, lisa seade ja näe hinnangulist maksumust kohe.
-            Diagnostika on tasuta — lõpliku hinna kinnitame pärast ülevaatust.
-          </p>
-        </div>
+        {!compact && (
+          <div className="text-center mb-8 sm:mb-12">
+            <div className="nf-eyebrow">INTERAKTIIVNE</div>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-3">
+              Koosta oma remondipakkumine
+            </h2>
+            <p className="text-blue-200 text-sm sm:text-base md:text-lg max-w-2xl mx-auto">
+              Vali teenused, lisa seade ja näe hinnangulist maksumust kohe.
+              Diagnostika on tasuta — lõpliku hinna kinnitame pärast ülevaatust.
+            </p>
+          </div>
+        )}
 
         <div className="nf-quote-grid">
           <div className="nf-quote-main">
@@ -110,7 +115,7 @@ function SmartQuote() {
             </div>
 
             <div className="nf-quote-options">
-              {visible.map((option) => {
+              {(showAllOptions ? visible : visible.slice(0, 4)).map((option) => {
                 const isSelected = selected.some((item) => item.label === option.label)
                 return (
                   <button
@@ -129,6 +134,16 @@ function SmartQuote() {
                 )
               })}
             </div>
+
+            {visible.length > 4 && (
+              <button
+                type="button"
+                className="nf-more-options"
+                onClick={() => setShowAllOptions(!showAllOptions)}
+              >
+                {showAllOptions ? 'Näita vähem ▲' : `Näita kõiki valikuid (${visible.length}) ▼`}
+              </button>
+            )}
 
             <div className="nf-quote-fields">
               <label>
@@ -181,6 +196,7 @@ function SmartQuote() {
 
       <style>{`
         .nf-quote-section { padding: 56px 0 64px; }
+        .nf-quote-section.nf-compact { padding: 0; }
         .nf-eyebrow {
           display: inline-block; color: #38bdf8; border: 1px solid rgba(56,189,248,.35);
           border-radius: 999px; padding: 3px 12px; font-size: 11px; font-weight: 800;
@@ -188,8 +204,9 @@ function SmartQuote() {
         }
         .nf-quote-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
         .nf-quote-main, .nf-quote-summary {
-          background: rgba(30,41,59,.75); border: 1px solid rgba(255,255,255,.12);
-          border-radius: 18px; padding: 18px; backdrop-filter: blur(10px);
+          background: linear-gradient(180deg, rgba(15,23,42,.88), rgba(2,6,23,.88));
+          border: 1px solid rgba(34,211,238,.28);
+          border-radius: 18px; padding: 18px;
         }
         .nf-quote-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
         .nf-chip {
@@ -201,6 +218,13 @@ function SmartQuote() {
           border-color: #3b82f6; background: rgba(59,130,246,.2); color: #fff;
         }
         .nf-quote-options { display: grid; grid-template-columns: 1fr; gap: 8px; }
+        .nf-more-options {
+          margin-top: 10px; width: 100%;
+          background: rgba(15,23,42,.7); border: 1px solid rgba(96,165,250,.45);
+          color: #bfdbfe; border-radius: 12px; padding: 11px 13px;
+          font-size: 13px; font-weight: 700; cursor: pointer; transition: .2s;
+        }
+        .nf-more-options:hover { background: rgba(59,130,246,.18); border-color: rgba(96,165,250,.7); color: #fff; }
         .nf-quote-option {
           display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
           background: rgba(15,23,42,.7); border: 1px solid rgba(255,255,255,.1);
@@ -234,14 +258,14 @@ function SmartQuote() {
         .nf-summary-line.extra { color: #fbbf24; }
         .nf-summary-empty { color: rgba(148,163,184,.9); font-size: 12px; padding: 8px 0; }
         .nf-summary-cta {
-          width: 100%; border: none; border-radius: 11px; padding: 13px; cursor: pointer;
+          width: 100%; border: none; border-radius: 12px; padding: 13px; cursor: pointer; min-height: 48px;
           background: linear-gradient(90deg, #2563eb, #7c3aed); color: #fff; font-weight: 800; font-size: 14px;
           transition: .2s;
         }
         .nf-summary-cta:hover { filter: brightness(1.15); transform: translateY(-1px); }
         .nf-summary-reset {
           width: 100%; margin-top: 8px; background: transparent; border: 1px solid rgba(255,255,255,.16);
-          color: #cbd5e1; border-radius: 10px; padding: 9px; cursor: pointer; font-size: 12px;
+          color: #cbd5e1; border-radius: 12px; padding: 11px; min-height: 44px; cursor: pointer; font-size: 13px;
         }
         .nf-summary-fine { font-size: 12px; color: rgba(148,163,184,.8); margin: 12px 0 0; text-align: center; }
 

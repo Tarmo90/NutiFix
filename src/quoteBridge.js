@@ -18,9 +18,9 @@ export const SERVICES = [
 ]
 
 export const PACKAGES = [
-  { value: 'Arvuti Põhipakett', label: 'Arvuti Põhipakett (35 €)' },
-  { value: 'Arvuti Hoolduspakett', label: 'Arvuti Hoolduspakett (60 €)' },
-  { value: 'Arvuti Täispakett', label: 'Arvuti Täispakett (90 €)' },
+  { value: 'Arvuti Põhipakett', label: 'Arvuti Põhipakett (30 €)' },
+  { value: 'Arvuti Hoolduspakett', label: 'Arvuti Hoolduspakett (50 €)' },
+  { value: 'Arvuti Täispakett', label: 'Arvuti Täispakett (75 €)' },
 ]
 
 const VALID = new Set([...SERVICES, ...PACKAGES.map((item) => item.value)])

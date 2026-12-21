@@ -78,7 +78,7 @@ function Hero() {
   }, [])
 
   return (
-    <section id="hero" className="nf-hero relative min-h-[auto] flex items-start justify-center overflow-hidden pt-32 md:pt-40 pb-12 md:pb-16">
+    <section id="hero" className="nf-hero relative min-h-[auto] flex items-start justify-center overflow-hidden pt-32 md:pt-40 pb-8 md:pb-10">
 
       {/* FLOATING PARTICLES */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden" style={{ zIndex: 0 }}>
@@ -121,7 +121,7 @@ function Hero() {
 
           <SlideIn direction="up" delay={0}>
             <h1
-              className="relative text-3xl sm:text-4xl md:text-4xl lg:text-6xl font-bold mb-4 sm:mb-6 max-w-5xl mx-auto leading-tight tracking-tight bg-gradient-to-r from-blue-400 via-cyan-300 to-purple-400 bg-clip-text text-transparent"
+              className="nf-hero-title relative text-3xl sm:text-4xl md:text-4xl lg:text-6xl font-bold mb-4 sm:mb-6 max-w-5xl mx-auto leading-tight tracking-tight"
             >
               Telefonide ja arvutite remont Võrus
             </h1>
@@ -138,27 +138,25 @@ function Hero() {
           {/* BUTTONS */}
           <div className="relative mt-2 sm:mt-3 flex flex-col sm:flex-row gap-3 sm:gap-4 md:gap-6 justify-center max-w-xl mx-auto" style={{ zIndex: 1 }}>
             <SlideIn direction="left" delay={0.3} className="w-full md:w-auto">
-              <a href="#contact" className="group relative px-5 sm:px-8 py-3.5 sm:py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl font-bold text-base sm:text-lg md:text-xl transition-all duration-300 hover:scale-105 overflow-hidden inline-block w-full md:w-auto">
+              <a href="#contact" className="nf-hero-btn group relative px-6 sm:px-10 py-4 sm:py-5 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl font-bold text-lg sm:text-xl md:text-2xl transition-all duration-300 hover:scale-105 overflow-hidden inline-block w-full md:w-auto">
                 <span className="relative z-10">Broneeri aeg</span>
-                <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600 opacity-0 group-hover:opacity-50 transition-opacity duration-300" />
               </a>
             </SlideIn>
             <SlideIn direction="right" delay={0.3} className="w-full md:w-auto">
-              <a href="tel:+37258530404" className="px-5 sm:px-8 py-3.5 sm:py-4 border-2 border-white text-white rounded-xl font-bold text-base sm:text-lg md:text-xl transition-all duration-300 hover:bg-white hover:text-slate-900 hover:scale-105 relative overflow-hidden inline-block w-full md:w-auto">
-                Helista: +372 5853 0404
+              <a href="tel:+37258530404" className="nf-hero-btn px-6 sm:px-10 py-4 sm:py-5 border-2 border-white text-white rounded-xl font-bold text-lg sm:text-xl md:text-2xl transition-all duration-300 hover:bg-white hover:text-slate-900 hover:scale-105 relative overflow-hidden inline-flex items-center justify-center w-full md:w-auto">
+                Helista: 5853 0404
               </a>
             </SlideIn>
           </div>
 
           <SlideIn direction="up" delay={0.45}>
-            <a
-              href="#diag"
-              className="inline-flex items-center gap-2 mt-5 text-sm sm:text-base text-white/70 hover:text-cyan-300 transition-colors"
-            >
-              <span className="nf-live-dot" aria-hidden="true" />
-              Vaata, kuidas diagnostika käib
-              <span aria-hidden="true">↓</span>
-            </a>
+            <ol className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm sm:text-base text-white/75">
+              <li className="flex items-center gap-2"><span className="nf-step-num">1</span> Too seade</li>
+              <li aria-hidden="true" className="text-white/30">→</li>
+              <li className="flex items-center gap-2"><span className="nf-step-num">2</span> Tasuta ülevaatus</li>
+              <li aria-hidden="true" className="text-white/30">→</li>
+              <li className="flex items-center gap-2"><span className="nf-step-num">3</span> Hind enne tööd</li>
+            </ol>
           </SlideIn>
 
         </div>
@@ -199,6 +197,37 @@ function Hero() {
           background-repeat: no-repeat;
           mix-blend-mode: screen;
           animation: heroLogoScan 3.6s ease-in-out infinite;
+        }
+        .nf-step-num {
+          display: inline-flex; align-items: center; justify-content: center;
+          width: 22px; height: 22px; border-radius: 999px;
+          background: rgba(59,130,246,.25); color: #bfdbfe;
+          font-weight: 800; font-size: 12px;
+        }
+        /* Pealkiri on täisvärviga: gradient-lõikamine (bg-clip-text) jääb
+           mõnes brauseris transformiga ümbrise sees nähtamatuks. */
+        .nf-hero-title {
+          color: #e0e7ff;
+          text-shadow: 0 2px 24px rgba(59, 130, 246, 0.35);
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          .nf-hero-title { transition: color .3s ease; }
+        }
+        /* Kaks hero-nuppu peavad olema ühes mõõdus. Globaalne nupureegel
+           (index.css) muudab ainult täidetud nuppu, seetõttu mõõdud siin. */
+        #hero .nf-hero-btn {
+          display: inline-flex !important;
+          align-items: center; justify-content: center;
+          min-height: 60px !important;
+          padding: 0 30px !important;
+          font-size: 19px !important;
+          line-height: 1.2 !important;
+          border-radius: 12px !important;
+          font-weight: 800 !important;
+          width: 100%;
+        }
+        @media (min-width: 768px) {
+          #hero .nf-hero-btn { width: auto !important; }
         }
         @media (max-width: 640px) {
           .nf-hero-mark { width: min(280px, 78%); margin-bottom: 22px; }

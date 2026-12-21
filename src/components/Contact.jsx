@@ -123,7 +123,7 @@ function Contact() {
 
           <form
             onSubmit={handleSubmit}
-            className="relative bg-slate-800/80 backdrop-blur-sm rounded-2xl p-5 sm:p-6 border border-white/10"
+            className="relative nf-panel bg-slate-800/50 rounded-2xl p-5 sm:p-6 border border-white/10"
           >
             {submitted && (
               <div className="absolute inset-0 bg-blue-600/95 rounded-2xl flex items-center justify-center z-10 px-4">
@@ -243,7 +243,7 @@ function Contact() {
           </form>
 
           <div className="space-y-4">
-            <div className="bg-slate-800/50 rounded-xl p-5 border border-white/10 flex items-center justify-between">
+            <div className="nf-panel bg-slate-800/50 rounded-xl p-5 border border-white/10 flex items-center justify-between">
               <div>
                 <div className="text-blue-300 text-xs md:text-sm uppercase tracking-wide">Praegu</div>
                 <div className="text-white font-semibold">
@@ -262,7 +262,7 @@ function Contact() {
             ].map((item) => (
               <a
                 key={item.title} href={item.link || '#'}
-                className="group flex items-center gap-4 bg-slate-800/50 rounded-xl p-5 border border-white/10 hover:border-blue-500/50 transition-all"
+                className="group flex items-center gap-4 nf-panel bg-slate-800/50 rounded-xl p-5 border border-white/10 hover:border-blue-500/50 transition-all"
               >
                 <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-xl">
                   {item.icon}
@@ -276,7 +276,7 @@ function Contact() {
               </a>
             ))}
 
-            <div className="bg-slate-800/50 rounded-xl p-5 border border-white/10">
+            <div className="nf-panel bg-slate-800/50 rounded-xl p-5 border border-white/10">
               <h3 className="text-lg font-bold text-white mb-3">Lahtiolekuajad</h3>
               <div className="space-y-1.5 text-blue-200 text-sm">
                 <div className="flex justify-between"><span>Esmaspäev – Reede</span><span className="text-white">9:00 – 18:00</span></div>

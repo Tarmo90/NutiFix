@@ -57,7 +57,7 @@ function SlideIn({ children, direction = 'left', delay = 0, className = '' }) {
   )
 }
 
-function AccordionItem({ title, icon, color, rows, isOpen, onToggle, itemRef, onPick }) {
+function AccordionItem({ title, icon, color, rows, isOpen, onToggle, itemRef, onPick, pickedService }) {
   const contentRef = useRef(null)
   const [height, setHeight] = useState(0)
 
@@ -109,12 +109,15 @@ function AccordionItem({ title, icon, color, rows, isOpen, onToggle, itemRef, on
       >
         <div ref={contentRef} className="pt-2">
           <div className="bg-slate-950/45 backdrop-blur-sm rounded-xl border border-white/[0.08] overflow-hidden">
-            {rows.map((row, i) => (
+            {rows.map((row, i) => {
+              const picked = pickedService === row.service
+              return (
               <div
                 key={i}
-                className={`group/row flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 sm:gap-4 px-4 sm:px-5 py-2.5 ${
+                onClick={() => onPick(row)}
+                className={`group/row flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 sm:gap-4 px-4 sm:px-5 py-2.5 cursor-pointer ${
                   i !== rows.length - 1 ? 'border-b border-white/[0.06]' : ''
-                } hover:bg-cyan-400/[0.06] transition-colors`}
+                } ${picked ? 'nf-row-picked' : ''} hover:bg-cyan-400/[0.06] transition-colors`}
               >
                 <span className="text-white/80 text-sm sm:text-[0.95rem] leading-snug">{row.service}</span>
                 <span className="flex items-center gap-3">
@@ -123,15 +126,17 @@ function AccordionItem({ title, icon, color, rows, isOpen, onToggle, itemRef, on
                   </span>
                   <button
                     type="button"
-                    onClick={() => onPick(row)}
+                    onClick={(e) => { e.stopPropagation(); onPick(row) }}
                     aria-label={`Vali ${row.service}`}
-                    className="nf-price-pick"
+                    aria-pressed={picked}
+                    className={`nf-price-pick ${picked ? 'picked' : ''}`}
                   >
-                    Vali →
+                    {picked ? '✓ Valitud' : 'Vali →'}
                   </button>
                 </span>
               </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </div>
@@ -146,10 +151,10 @@ const categories = [
     icon: "💻",
     color: "from-blue-500 to-cyan-500",
     rows: [
-      { service: `Standardne 14–15,6″ ekraan`, price: "alates 95 €" },
-      { service: "IPS / kõrgkvaliteediline paneel", price: "alates 115 €" },
-      { service: "OLED / Retina (MacBook, Dell XPS)", price: "alates 180 €" },
-      { service: "Hinge remont koos ekraaniga", price: "+35 €" },
+      { service: `Standardne 14–15,6″ ekraan`, price: "alates 85 €" },
+      { service: "IPS / kõrgkvaliteediline paneel", price: "alates 105 €" },
+      { service: "OLED / Retina (MacBook, Dell XPS)", price: "alates 160 €" },
+      { service: "Hinge remont koos ekraaniga", price: "+30 €" },
     ]
   },
   {
@@ -158,11 +163,11 @@ const categories = [
     icon: "🧹",
     color: "from-blue-500 to-cyan-600",
     rows: [
-      { service: "Sülearvuti puhastus + termopasta vahetus", price: "35 €" },
-      { service: "Lauaarvuti puhastus + termopasta vahetus", price: "40 €" },
-      { service: "Mänguarvuti puhastus", price: "50 €" },
-      { service: "Jahutuse parandamine", price: "30 € + osa" },
-      { service: "Termopasta vahetus eraldi", price: "20 €" },
+      { service: "Sülearvuti puhastus + termopasta vahetus", price: "30 €" },
+      { service: "Lauaarvuti puhastus + termopasta vahetus", price: "35 €" },
+      { service: "Mänguarvuti puhastus", price: "45 €" },
+      { service: "Jahutuse parandamine", price: "25 € + osa" },
+      { service: "Termopasta vahetus eraldi", price: "15 €" },
     ]
   },
   {
@@ -171,10 +176,10 @@ const categories = [
     icon: "💾",
     color: "from-orange-500 to-amber-500",
     rows: [
-      { service: "HDD → SSD uuendus (andmetega)", price: "40 € + SSD" },
-      { service: "Kiire SSD paigaldus", price: "35 € + SSD" },
-      { service: "Tavalise SSD paigaldus", price: "30 € + SSD" },
-      { service: "Välise ketta korpusesse panemine", price: "20 € + korpus" },
+      { service: "HDD → SSD uuendus (andmetega)", price: "35 € + SSD" },
+      { service: "Kiire SSD paigaldus", price: "30 € + SSD" },
+      { service: "Tavalise SSD paigaldus", price: "25 € + SSD" },
+      { service: "Välise ketta korpusesse panemine", price: "15 € + korpus" },
       { service: "Ketta tervise kontroll", price: "Tasuta" },
     ]
   },
@@ -184,12 +189,12 @@ const categories = [
     icon: "🔐",
     color: "from-red-500 to-rose-500",
     rows: [
-      { service: "Andmete ülekandmine välisele kettale", price: "30 €" },
-      { service: "Kustunud failide tagasi toomine (lihtne)", price: "50 €" },
-      { service: "Kustunud failide tagasi toomine (keeruline)", price: "90–180 €" },
-      { service: "Vigase ketta andmete päästmine", price: "150–350 €" },
-      { service: "SSD ketta andmete päästmine", price: "120–280 €" },
-      { service: "Telefoni andmete tagasi toomine", price: "70–200 €" },
+      { service: "Andmete ülekandmine välisele kettale", price: "25 €" },
+      { service: "Kustunud failide tagasi toomine (lihtne)", price: "40 €" },
+      { service: "Kustunud failide tagasi toomine (keeruline)", price: "70–150 €" },
+      { service: "Vigase ketta andmete päästmine", price: "120–300 €" },
+      { service: "SSD ketta andmete päästmine", price: "100–240 €" },
+      { service: "Telefoni andmete tagasi toomine", price: "60–180 €" },
     ]
   },
   {
@@ -198,12 +203,12 @@ const categories = [
     icon: "⚡",
     color: "from-yellow-500 to-orange-500",
     rows: [
-      { service: "Kiire puhastus (1–2 h)", price: "30 €" },
-      { service: "Põhjalik puhastus (3–4 h)", price: "50 €" },
-      { service: "Viiruste ja pahavara eemaldamine", price: "35 €" },
-      { service: "Käivituse kiiremaks tegemine", price: "20 €" },
-      { service: "Juhtprogrammide uuendamine", price: "20 €" },
-      { service: "Täielik puhastus + kiiremaks tegemine", price: "65 €" },
+      { service: "Kiire puhastus (1–2 h)", price: "25 €" },
+      { service: "Põhjalik puhastus (3–4 h)", price: "40 €" },
+      { service: "Viiruste ja pahavara eemaldamine", price: "30 €" },
+      { service: "Käivituse kiiremaks tegemine", price: "15 €" },
+      { service: "Juhtprogrammide uuendamine", price: "15 €" },
+      { service: "Täielik puhastus + kiiremaks tegemine", price: "55 €" },
     ]
   },
   {
@@ -212,11 +217,11 @@ const categories = [
     icon: "🚑",
     color: "from-rose-500 to-pink-600",
     rows: [
-      { service: "Kaugabi (kaugühendus)", price: "25 €/tund" },
-      { service: "Kohapealne abi (Võru)", price: "35 €/tund" },
-      { service: "Kohapealne abi (lähiümbrus)", price: "35 €/tund + sõit" },
-      { service: "Seadme toomine remonti", price: "15 € (Võru)" },
-      { service: "Ööpäevaringne kiire abi", price: "50 €/tund" },
+      { service: "Kaugabi (kaugühendus)", price: "20 €/tund" },
+      { service: "Kohapealne abi (Võru)", price: "30 €/tund" },
+      { service: "Kohapealne abi (lähiümbrus)", price: "30 €/tund + sõit" },
+      { service: "Seadme toomine remonti", price: "10 € (Võru)" },
+      { service: "Ööpäevaringne kiire abi", price: "45 €/tund" },
     ]
   },
   {
@@ -225,11 +230,11 @@ const categories = [
     icon: "📡",
     color: "from-indigo-500 to-violet-500",
     rows: [
-      { service: "Ruuteri seadistamine (1 seade)", price: "40 €" },
-      { service: "Tugevama võrgu paigaldus (2–3 seadet)", price: "80 €" },
-      { service: "Vana ruuteri vahetus uue vastu", price: "35 €" },
-      { service: "Võrgu turvalisuse kontroll", price: "35 €" },
-      { service: "Nutiseadmete ühendamine", price: "20 € / seade" },
+      { service: "Ruuteri seadistamine (1 seade)", price: "30 €" },
+      { service: "Tugevama võrgu paigaldus (2–3 seadet)", price: "60 €" },
+      { service: "Vana ruuteri vahetus uue vastu", price: "30 €" },
+      { service: "Võrgu turvalisuse kontroll", price: "30 €" },
+      { service: "Nutiseadmete ühendamine", price: "15 € / seade" },
     ]
   },
   {
@@ -238,11 +243,11 @@ const categories = [
     icon: "🔑",
     color: "from-slate-500 to-gray-500",
     rows: [
-      { service: "Windowsi parooli taastamine", price: "25 €" },
-      { service: "Androidi lukustuse eemaldamine (lihtne)", price: "30 €" },
-      { service: "Androidi lukustuse eemaldamine (keeruline)", price: "50 €" },
-      { service: "Nõustamine (30 min)", price: "15 €" },
-      { service: "Nõustamine (1 tund)", price: "25 €" },
+      { service: "Windowsi parooli taastamine", price: "20 €" },
+      { service: "Androidi lukustuse eemaldamine (lihtne)", price: "25 €" },
+      { service: "Androidi lukustuse eemaldamine (keeruline)", price: "40 €" },
+      { service: "Nõustamine (30 min)", price: "10 €" },
+      { service: "Nõustamine (1 tund)", price: "20 €" },
     ]
   },
   {
@@ -251,12 +256,12 @@ const categories = [
     icon: "💿",
     color: "from-cyan-500 to-blue-600",
     rows: [
-      { service: "Windows 10/11 paigaldus (puhas)", price: "50 €" },
-      { service: "Windows + juhtprogrammid + uuendused", price: "65 €" },
-      { service: "Windows + programmid (Office jne)", price: "80 €" },
-      { service: "Linux (Ubuntu / Mint) paigaldus", price: "40 €" },
-      { service: "Kahe süsteemiga arvuti (Windows + Linux)", price: "70 €" },
-      { service: "macOS paigaldus (Macile)", price: "55 €" },
+      { service: "Windows 10/11 paigaldus (puhas)", price: "40 €" },
+      { service: "Windows + juhtprogrammid + uuendused", price: "50 €" },
+      { service: "Windows + programmid (Office jne)", price: "65 €" },
+      { service: "Linux (Ubuntu / Mint) paigaldus", price: "30 €" },
+      { service: "Kahe süsteemiga arvuti (Windows + Linux)", price: "55 €" },
+      { service: "macOS paigaldus (Macile)", price: "45 €" },
     ]
   },
   {
@@ -265,19 +270,21 @@ const categories = [
     icon: "🖨️",
     color: "from-blue-600 to-indigo-700",
     rows: [
-      { service: "Printeri ühendamine (juhtmega)", price: "30 €" },
-      { service: "Printeri ühendamine (WiFi)", price: "35 €" },
-      { service: "Võrguprinteri seadistamine", price: "40 €" },
-      { service: "Skanneri ühendamine", price: "20 €" },
-      { service: "Veebikaamera ühendamine", price: "15 €" },
-      { service: "Täitepaagiga tindisüsteemi paigaldus", price: "35 €" },
-      { service: "Lisaseadmete komplekt (3 seadet)", price: "70 €" },
+      { service: "Printeri ühendamine (juhtmega)", price: "25 €" },
+      { service: "Printeri ühendamine (WiFi)", price: "30 €" },
+      { service: "Võrguprinteri seadistamine", price: "30 €" },
+      { service: "Skanneri ühendamine", price: "15 €" },
+      { service: "Veebikaamera ühendamine", price: "10 €" },
+      { service: "Täitepaagiga tindisüsteemi paigaldus", price: "30 €" },
+      { service: "Lisaseadmete komplekt (3 seadet)", price: "55 €" },
     ]
   },
 ]
 
 function Pricing() {
   const [openIndex, setOpenIndex] = useState(-1)
+  const [showAll, setShowAll] = useState(false)
+  const [pickedRow, setPickedRow] = useState(null)
   const [selectedPackage, setSelectedPackage] = useState(null)
   const itemRefs = useRef([])
 
@@ -285,21 +292,21 @@ function Pricing() {
     {
       name: "Arvuti Põhipakett",
       emoji: "🥉",
-      price: "35 €",
+      price: "30 €",
       color: "from-amber-600 to-orange-700",
       features: ["Tuvastamine", "Puhastus", "Termopasta vahetus"],
     },
     {
       name: "Arvuti Hoolduspakett",
       emoji: "🥈",
-      price: "60 €",
+      price: "50 €",
       color: "from-blue-600 to-indigo-600",
       features: ["Põhipakett", "SSD kontroll", "Kiiremaks tegemine"],
     },
     {
       name: "Arvuti Täispakett",
       emoji: "🥇",
-      price: "90 €",
+      price: "75 €",
       color: "from-purple-600 to-pink-600",
       features: ["Hoolduspakett", "Süsteemi kiiremaks tegemine", "Andmete varundus"],
     },
@@ -310,6 +317,7 @@ function Pricing() {
     const handleHashChange = () => {
       const hash = window.location.hash
       if (hash.startsWith('#pricing-')) {
+        setShowAll(true)
         const slug = hash.replace('#pricing-', '')
         const index = categories.findIndex(cat => cat.slug === slug)
         if (index !== -1) {
@@ -364,18 +372,46 @@ function Pricing() {
     <section id="pricing" className="py-14 sm:py-16 md:py-20 relative">
       <div className="w-full max-w-4xl mx-auto px-4 sm:px-6">
         <SlideIn direction="up" delay={0}>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-3 text-white">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-4 sm:mb-5 text-white">
             Hinnakiri
           </h2>
-          <p className="text-center text-white mb-3 sm:mb-4 text-sm sm:text-base md:text-lg">
+          <p className="nf-pricing-lead text-center text-white text-sm sm:text-base md:text-lg">
             Kõik hinnad on tööjõu hinnangud. Varuosa hind sõltub seadme mudelist ja tarnijast — kinnitame selle pärast diagnostikat.
           </p>
-          <p className="text-center text-white/70 mb-6 sm:mb-8 text-xs sm:text-sm md:text-base">
+          <p className="nf-pricing-sub text-center text-white/70 text-xs sm:text-sm md:text-base leading-relaxed">
             Diagnostika on tasuta. Täpne hind kinnitatakse pärast seadme ülevaatust. Kui meie
             tehtud töös ilmneb viga, parandame selle tasuta.
           </p>
         </SlideIn>
 
+        {/* Levinumad hinnad kohe nähtaval */}
+        <SlideIn direction="up" delay={0.08}>
+          <div className="nf-quick-prices">
+            {[
+              { label: 'Ekraan (telefon)', price: 'alates 69 €', icon: '📱' },
+              { label: 'Aku vahetus', price: '45 €', icon: '🔋' },
+              { label: 'Arvuti puhastus', price: '30 €', icon: '🧹' },
+              { label: 'Windows paigaldus', price: '40 €', icon: '💿' },
+            ].map((item) => (
+              <div key={item.label} className="nf-quick-price">
+                <span className="nf-quick-icon" aria-hidden="true">{item.icon}</span>
+                <span className="nf-quick-label">{item.label}</span>
+                <b className="nf-quick-value">{item.price}</b>
+              </div>
+            ))}
+          </div>
+          <p className="nf-quick-note" style={{ marginBottom: '32px' }}>
+            Täpne hind sõltub mudelist ja varuosast — kinnitame selle pärast tasuta diagnostikat.
+          </p>
+        </SlideIn>
+
+        <div className="text-center mb-12">
+          <button type="button" className="nf-show-all" onClick={() => setShowAll(!showAll)}>
+            {showAll ? 'Peida hinnakiri ▲' : 'Vaata kogu hinnakirja ▼'}
+          </button>
+        </div>
+
+        {showAll && (<>
         {/* Mobiiliteenuste info */}
         <SlideIn direction="up" delay={0.05}>
           <div className="mb-8 sm:mb-10 p-4 sm:p-5 bg-gradient-to-r from-purple-900/40 to-pink-900/40 rounded-xl border border-purple-500/20">
@@ -471,15 +507,20 @@ function Pricing() {
             {...cat}
             isOpen={openIndex === i}
             onToggle={() => toggle(i)}
-            onPick={(row) => pickPriceRow(cat, row)}
+            onPick={(row) => {
+              setPickedRow({ slug: cat.slug, service: row.service })
+              pickPriceRow(cat, row)
+            }}
+            pickedService={pickedRow?.slug === cat.slug ? pickedRow.service : null}
             itemRef={el => itemRefs.current[i] = el}
           />
         ))}
+        </>)}
 
         {/* Footer */}
         <SlideIn direction="up" delay={0.1}>
-          <div className="text-center mt-12 p-4 sm:p-6 bg-slate-800/40 rounded-xl border border-white/10">
-            <p className="text-white/90 mb-4 text-sm sm:text-lg">
+          <div className="text-center mt-12 p-4 sm:p-6 nf-panel bg-slate-800/40 rounded-xl border border-white/10">
+            <p className="text-white/90 mb-5 text-sm sm:text-lg leading-relaxed">
               Kas sa ei leia oma teenust või seadet? Võta meiega ühendust – teeme sulle personaalse pakkumise!
             </p>
             <a
@@ -499,6 +540,41 @@ function Pricing() {
           suurte vahedega laiali, sest kasutati fikseeritud lauaarvuti-
           suuruseid ja fikseeritud min-height'i, mis polnud telefonis vajalik. */}
       <style>{`
+        .nf-quick-prices {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 14px;
+          margin-top: 6px;
+          margin-bottom: 20px;
+        }
+        /* Üldine "section p" reegel (index.css) surub vahed 16 px peale,
+           seetõttu on hinnasektsiooni lõikude vahed siin täpsustatud. */
+        #pricing p.nf-pricing-lead { margin-bottom: 14px !important; }
+        #pricing p.nf-pricing-sub { margin-bottom: 34px !important; }
+        .nf-quick-price {
+          display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+          background: rgba(15,23,42,.7); border: 1px solid rgba(34,211,238,.25);
+          border-radius: 12px; padding: 16px 18px; min-height: 104px; justify-content: center;
+        }
+        .nf-quick-icon { font-size: 1.15rem; }
+        .nf-quick-label { font-size: .82rem; color: rgba(219,234,254,.75); line-height: 1.4; }
+        .nf-quick-value { font-size: 1.05rem; color: #fff; }
+        .nf-quick-note {
+          text-align: center; font-size: .82rem; color: rgba(148,163,184,.85);
+          line-height: 1.6; max-width: 34rem; margin: 0 auto 28px;
+        }
+        @media (min-width: 640px) {
+          .nf-quick-prices { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+          .nf-quick-value { font-size: 1.15rem; }
+          .nf-quick-note { margin-bottom: 36px; }
+        }
+        .nf-show-all {
+          display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+          background: transparent; border: 1px solid rgba(96,165,250,.5);
+          color: #bfdbfe; border-radius: 999px; padding: 0 26px; min-height: 48px;
+          font-size: 15px; font-weight: 700; cursor: pointer; transition: .2s;
+        }
+        .nf-show-all:hover { background: rgba(59,130,246,.18); color: #fff; }
         .nf-pkg-grid {
           display: grid;
           grid-template-columns: 1fr;
@@ -528,6 +604,13 @@ function Pricing() {
           font-weight: 700; white-space: nowrap; cursor: pointer; transition: .2s;
         }
         .nf-price-pick:hover { background: rgba(59,130,246,.35); color: #fff; }
+        .nf-price-pick.picked {
+          background: #22c55e; border-color: #22c55e; color: #052e16;
+        }
+        .nf-row-picked {
+          background: rgba(34,197,94,.12);
+          box-shadow: inset 3px 0 0 #22c55e;
+        }
         .nf-pkg-btn {
           margin-top: 12px;
           padding: 8px 12px;

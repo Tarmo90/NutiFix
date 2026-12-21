@@ -73,7 +73,7 @@ function levelFor(weight) {
   return LEVELS.find((item) => weight <= item.max) || LEVELS[LEVELS.length - 1]
 }
 
-function ConditionCheck() {
+function ConditionCheck({ compact = false }) {
   const [choices, setChoices] = useState({})
   const [device, setDevice] = useState('')
 
@@ -147,18 +147,20 @@ function ConditionCheck() {
   }
 
   return (
-    <section id="condition" className="nf-condition-section relative">
+    <section id={compact ? undefined : 'condition'} className={`nf-condition-section relative ${compact ? 'nf-compact' : ''}`}>
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-8 sm:mb-10">
-          <div className="nf-eyebrow">SEISUKORD</div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-3">
-            Kirjelda oma telefoni seisukorda
-          </h2>
-          <p className="text-blue-200 text-sm sm:text-base md:text-lg max-w-2xl mx-auto">
-            Märgi, mis on katki. Saad kohe teada, kui keeruline on remont ja
-            kui palju see tööjõule lisaks tuleb — veel enne kui me seadet näeme.
-          </p>
-        </div>
+        {!compact && (
+          <div className="text-center mb-8 sm:mb-10">
+            <div className="nf-eyebrow">SEISUKORD</div>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-3">
+              Kirjelda oma telefoni seisukorda
+            </h2>
+            <p className="text-blue-200 text-sm sm:text-base md:text-lg max-w-2xl mx-auto">
+              Märgi, mis on katki. Saad kohe teada, kui keeruline on remont ja
+              kui palju see tööjõule lisaks tuleb — veel enne kui me seadet näeme.
+            </p>
+          </div>
+        )}
 
         <div className="nf-condition-grid">
           <div className="nf-condition-main">
@@ -253,6 +255,7 @@ function ConditionCheck() {
 
       <style>{`
         .nf-condition-section { padding: 56px 0 64px; }
+        .nf-condition-section.nf-compact { padding: 0; }
         .nf-condition-section .nf-eyebrow {
           display: inline-block; color: #38bdf8; border: 1px solid rgba(56,189,248,.35);
           border-radius: 999px; padding: 4px 13px; font-size: 13px; font-weight: 800;
@@ -260,8 +263,9 @@ function ConditionCheck() {
         }
         .nf-condition-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
         .nf-condition-main, .nf-condition-summary {
-          background: rgba(30,41,59,.75); border: 1px solid rgba(255,255,255,.12);
-          border-radius: 18px; padding: 18px; backdrop-filter: blur(10px);
+          background: linear-gradient(180deg, rgba(15,23,42,.88), rgba(2,6,23,.88));
+          border: 1px solid rgba(34,211,238,.28);
+          border-radius: 18px; padding: 18px;
         }
         .nf-condition-group + .nf-condition-group { margin-top: 18px; border-top: 1px solid rgba(255,255,255,.1); padding-top: 18px; }
         .nf-condition-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }

@@ -257,7 +257,7 @@ function Admin() {
                     <label className="block">
                       <span className="block text-sm font-medium mb-1.5 text-blue-300">Kinnitatud hind</span>
                       <input type="text" value={price} onChange={(e) => setPrice(e.target.value)}
-                        placeholder="Nt 144 € (aku 55 € + ekraan 89 €)"
+                        placeholder="Nt 114 € (aku 45 € + ekraan 69 €)"
                         className="w-full px-3 py-2.5 bg-slate-900 border border-white/20 rounded-lg text-white text-sm" />
                     </label>
                     <label className="block">

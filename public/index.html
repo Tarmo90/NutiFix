@@ -8,7 +8,7 @@
 
     <title>NutiFix – telefonide ja arvutite remont Võrus</title>
     <meta name="application-name" content="NutiFix"/>
-<link rel="canonical" href="https://nutifix.ee/" />
+    <link rel="canonical" href="https://nutifix.ee/" />
     <meta name="description" content="Telefoni ja arvuti remont Võrus: ekraani- ja akuvahetus, puhastus ja IT-abi. Tasuta diagnoos, hind enne tööd ja vastutus oma töö eest." />
 
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
@@ -32,9 +32,10 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "@id": "https://nutifix.ee/#localbusiness",
-      "name": "NutiFix OÜ",
+      "@graph": [
+        {
+          "@type": "ComputerRepair",
+          "name": "NutiFix OÜ",
       "url": "https://nutifix.ee/",
       "telephone": "+37258530404",
       "email": "info@nutifix.ee",
@@ -50,11 +51,8 @@
         { "@type": "City", "name": "Võru" },
         { "@type": "AdministrativeArea", "name": "Võru maakond" }
       ],
-      "description": "Telefoni ja arvuti remont Võrus — sülearvutid, lauaarvutid ja mobiiltelefonid. Tasuta diagnoos ja IT-abi.",
-      "makesOffer": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Telefonide remont" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Arvutite remont" } }
-      ],
+      "description": "Arvutite, sülearvutite ja mobiilide remont Võrus. Tasuta diagnostika ja hind enne tööd — ekraani- ja akuvahetus, puhastus, termopasta, andmete taastamine ning IT-abi.",
+      "slogan": "Tasuta diagnostika, hind enne tööd.",
       "priceRange": "€",
       "openingHoursSpecification": [
         {
@@ -70,8 +68,30 @@
           "closes": "18:00"
         }
       ],
-      "sameAs": [
-        "https://www.facebook.com/profile.php?id=61593277231244"
+          "sameAs": [
+            "https://www.facebook.com/profile.php?id=61593277231244"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://nutifix.ee/#website",
+          "url": "https://nutifix.ee/",
+          "name": "Nutifix",
+          "slogan": "Tasuta diagnostika, hind enne tööd.",
+          "inLanguage": "et-EE",
+          "publisher": { "@id": "https://nutifix.ee/#organization" }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://nutifix.ee/#organization",
+          "name": "Nutifix",
+          "slogan": "Tasuta diagnostika, hind enne tööd.",
+          "url": "https://nutifix.ee/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://nutifix.ee/logo.png"
+          }
+        }
       ]
     }
     </script>

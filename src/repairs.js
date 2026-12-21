@@ -85,7 +85,7 @@ export async function setRepairStatus(id, status) {
 
 // Diagnoosi märkused ja kinnitatud hind lähevad kliendile tema koodiga
 // jälgimisvaates kuvamiseks. Mõlemad on vabatekst, et mahutaksid ka
-// täpsustused (nt "aku 55 € + ekraan 89 € = 144 €").
+// täpsustused (nt "aku 45 € + ekraan 69 € = 114 €").
 export async function updateRepairInfo(id, { diagnosis, price, reportUrl }) {
   if (!db) throw new Error('Andmebaas pole saadaval')
   const cleanUrl = String(reportUrl || '').trim()

@@ -1,6 +1,6 @@
 function Footer({ onOpenLegal }) {
   return (
-    <footer className="bg-slate-900 border-t border-white/10 py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+    <footer className="bg-transparent py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="text-2xl font-bold">

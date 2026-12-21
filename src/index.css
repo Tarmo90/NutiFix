@@ -43,8 +43,7 @@ body {
   max-width: 100vw;
   overflow-x: hidden;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
-  background-attachment: fixed;
+  background: #0b1120;
   min-height: 100vh;
   color: white;
 }
@@ -278,7 +277,7 @@ input, textarea, select {
 #quote .nf-quote-main, #quote .nf-quote-summary,
 #services .nf-service-card, #pricing .nf-pkg-card,
 #faq .nf-faq-item, #reviews .nf-review-card {
-  border-color: rgba(96, 165, 250, 0.25) !important;
+  border-color: rgba(34, 211, 238, 0.28) !important;
   box-shadow: 0 8px 30px rgba(15, 23, 42, 0.35) !important;
 }
 
@@ -341,7 +340,7 @@ input, textarea, select {
 }
 
 .nf-term {
-  border: 1px solid rgba(96, 165, 250, .25);
+  border: 1px solid rgba(34, 211, 238, .28);
   border-radius: 18px;
   overflow: hidden;
   background: linear-gradient(180deg, rgba(15, 23, 42, .94), rgba(2, 6, 23, .94));
@@ -443,11 +442,10 @@ input, textarea, select {
   font-size: 13.5px;
   color: #04120b;
   background: linear-gradient(135deg, #22d3ee, #38bdf8);
-  box-shadow: 0 8px 26px rgba(34, 211, 238, .3);
-  transition: transform .15s ease, box-shadow .2s ease, opacity .2s ease;
+  transition: transform .15s ease, opacity .2s ease;
 }
 
-.nf-diag-run:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 12px 32px rgba(34, 211, 238, .4); }
+.nf-diag-run:hover:not(:disabled) { transform: translateY(-1px); }
 .nf-diag-run:disabled { opacity: .65; cursor: default; }
 
 .nf-progress {
@@ -715,9 +713,13 @@ section p:last-child { margin-bottom: 0; }
   }
 }
 
+/* Hero lõpp ja hinnakirja algus: ilma selleta jääb kahe sektsiooni
+   vahele tühi auk (hero 64 px + hinnakiri 72 px). */
+#pricing { padding-top: 40px !important; }
+
 #hero {
   padding-top: calc(128px + env(safe-area-inset-top, 0px)) !important;
-  padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+  padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)) !important;
 }
 
 /* Sisemine laius ja tsentreerimine — kõik sektsioonid ühel joonel */
@@ -772,4 +774,51 @@ button, .btn, a[role="button"] { line-height: 1.25; }
   .nf-quote-option-title, .nf-quote-fields label, .nf-summary-line { font-size: 14px; }
   .nf-quote-option-note, .nf-summary-note, .nf-summary-label, .nf-summary-empty { font-size: 12.5px; }
   .nf-summary-fine { font-size: 13px; }
+}
+
+/* Every filled primary action uses the diagnostic button's cyan face. */
+a[class*="from-blue-600"],
+button[class*="from-blue-600"],
+a[class*="bg-blue-600"],
+button[class*="bg-blue-600"],
+.nf-diag-run,
+.nf-summary-cta,
+.nf-tracker-form button {
+  background: linear-gradient(135deg, #22d3ee, #38bdf8) !important;
+  background-image: linear-gradient(135deg, #22d3ee, #38bdf8) !important;
+  color: #04120b !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+  font-size: 16px !important;
+  line-height: 24px !important;
+  padding: 12px 24px !important;
+  height: auto !important;
+  min-height: 48px !important;
+  box-shadow: none !important;
+  transition: transform .15s ease, opacity .2s ease !important;
+}
+
+a[class*="from-blue-600"]:hover,
+button[class*="from-blue-600"]:hover,
+a[class*="bg-blue-600"]:hover,
+button[class*="bg-blue-600"]:hover,
+.nf-diag-run:hover:not(:disabled),
+.nf-summary-cta:hover,
+.nf-tracker-form button:hover {
+  transform: translateY(-1px) !important;
+}
+
+/* Shared panel face taken from the diagnostics terminal card. */
+.nf-panel {
+  background: linear-gradient(180deg, rgba(15, 23, 42, .88), rgba(2, 6, 23, .88)) !important;
+  border: 1px solid rgba(34, 211, 238, .28) !important;
+  border-radius: 18px !important;
+}
+
+section[id] { scroll-margin-top: 72px; }
+
+/* iOS scales the viewport when a focused field is below 16px. */
+@media (max-width: 767px) {
+  input, select, textarea { font-size: 16px !important; }
 }

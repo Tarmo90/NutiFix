@@ -175,7 +175,7 @@ function Reviews() {
   return (
     <section id="reviews" className="nf-reviews-section relative">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-2 sm:mb-3 text-white">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-2 sm:mb-3 text-white">
           Kliendid räägivad
         </h2>
         <p className="text-center text-blue-200 mb-6 sm:mb-8 text-sm sm:text-base md:text-lg">
@@ -200,7 +200,7 @@ function Reviews() {
           {showForm && (
             <form
               onSubmit={handleSubmit}
-              className="relative mt-6 max-w-lg mx-auto text-left bg-slate-800/80 backdrop-blur-sm rounded-2xl p-5 sm:p-6 border border-white/10"
+              className="relative mt-6 max-w-lg mx-auto text-left nf-panel bg-slate-800/80 backdrop-blur-sm rounded-2xl p-5 sm:p-6 border border-white/10"
             >
               {submitted && (
                 <div className="absolute inset-0 bg-blue-600/90 rounded-2xl flex items-center justify-center z-10">
@@ -279,7 +279,7 @@ function Reviews() {
           {allReviews.map((review) => (
             <div
               key={review.id}
-              className="nf-review-card bg-slate-800/80 backdrop-blur-sm rounded-2xl border border-white/10 hover:border-blue-500/50 transition-all duration-300"
+              className="nf-review-card nf-panel bg-slate-800/80 backdrop-blur-sm rounded-2xl border border-white/10 hover:border-blue-500/50 transition-all duration-300"
             >
               <div className="nf-review-stars">
                 {'★'.repeat(review.stars)}{'☆'.repeat(5 - review.stars)}

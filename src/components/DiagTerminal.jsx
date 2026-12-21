@@ -23,7 +23,7 @@ const DEVICES = [
     verdict: {
       state: 'warn',
       title: 'Kaks nõrgimat kohta: aku ja puutetundlikkus',
-      text: 'Aku mahutavus on langenud ja üks ekraani nurk reageerib nõrgemalt. Aku vahetus on hinnakirjas 55 €, ekraani vahetus alates 89 € — tasub alustada tasuta diagnostikast, et näha, kas piisab akust.',
+      text: 'Aku mahutavus on langenud ja üks ekraani nurk reageerib nõrgemalt. Aku vahetus on hinnakirjas 45 €, ekraani vahetus alates 69 € — tasub alustada tasuta diagnostikast, et näha, kas piisab akust.',
     },
   },
   {
@@ -43,7 +43,7 @@ const DEVICES = [
     verdict: {
       state: 'fail',
       title: 'Jahutus on ummistunud — kõige kiirem võit',
-      text: 'UserDiagi koormustest näitab 91 °C ja taktimise langust, CrystalDiskInfo järgi on kettad korras. Hoolduspakett (60 €) katab puhastuse ja termopasta; kui lisada SSD kontroll, saab käivitumisajast maha ka mitu sekundit.',
+      text: 'UserDiagi koormustest näitab 91 °C ja taktimise langust, CrystalDiskInfo järgi on kettad korras. Hoolduspakett (50 €) katab puhastuse ja termopasta; kui lisada SSD kontroll, saab käivitumisajast maha ka mitu sekundit.',
     },
   },
   {
@@ -63,7 +63,7 @@ const DEVICES = [
     verdict: {
       state: 'warn',
       title: 'Kõige mõistlikum samm: ketas ja värske süsteem',
-      text: 'Üks ketas näitab CrystalDiskInfo järgi kulumist ja Windows on aktiveerimata. HDD → SSD uuendus on hinnakirjas 40 € + ketas, Windowsi puhas paigaldus 50 €. Andmed saab enne üle tõsta.',
+      text: 'Üks ketas näitab CrystalDiskInfo järgi kulumist ja Windows on aktiveerimata. HDD → SSD uuendus on hinnakirjas 35 € + ketas, Windowsi puhas paigaldus 40 €. Andmed saab enne üle tõsta.',
     },
   },
 ]

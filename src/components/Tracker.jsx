@@ -68,7 +68,7 @@ function Tracker() {
       <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8 sm:mb-12">
           <div className="nf-eyebrow">JÄLGIMINE</div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-3">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-3">
             Vaata remondi staatust
           </h2>
           <p className="text-blue-200 text-sm sm:text-base md:text-lg max-w-2xl mx-auto">

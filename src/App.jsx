@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react'
 import Header from './components/Header'
 import Hero from './components/Hero'
-import DiagTerminal from './components/DiagTerminal'
 import Pricing from './components/Pricing'
 import WhyUs from './components/WhyUs'
 import Contact from './components/Contact'
 import Reviews from './components/Reviews'
-import SmartQuote from './components/SmartQuote'
-import ConditionCheck from './components/ConditionCheck'
+import QuoteFlow from './components/QuoteFlow'
 import Tracker from './components/Tracker'
 import Faq from './components/Faq'
 import Admin from './components/Admin'
@@ -49,7 +47,7 @@ function App() {
         className="fixed inset-0 pointer-events-none"
         style={{ 
           zIndex: -20,
-          background: 'linear-gradient(#0f172a 100%, #1e293b 100%, #0f172a 100%)'
+          background: '#0b1120'
         }}
       />
 
@@ -57,10 +55,8 @@ function App() {
       <div className="relative" style={{ zIndex: 1 }}>
         <Header />
         <Hero />
-        <DiagTerminal />
-        <SmartQuote />
-        <ConditionCheck />
         <Pricing />
+        <QuoteFlow />
         <WhyUs />
         <Reviews />
         <Faq />

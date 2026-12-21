@@ -35,7 +35,7 @@ function Faq() {
       <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8 sm:mb-12">
           <div className="nf-eyebrow">KKK</div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-3">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-3">
             Korduma kippuvad küsimused
           </h2>
           <p className="text-blue-200 text-sm sm:text-base md:text-lg">
