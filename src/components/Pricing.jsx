@@ -283,7 +283,9 @@ const categories = [
 
 function Pricing() {
   const [openIndex, setOpenIndex] = useState(-1)
-  const [showAll, setShowAll] = useState(false)
+  // Hinnakiri on vaikimisi lahti (nagu enne 22.12 ümberkujundust): muidu on
+  // paketid ja detailhinnad Google'i renderdatud DOM-is puudu ja otsing langeb.
+  const [showAll, setShowAll] = useState(true)
   const [pickedRow, setPickedRow] = useState(null)
   const [selectedPackage, setSelectedPackage] = useState(null)
   const itemRefs = useRef([])

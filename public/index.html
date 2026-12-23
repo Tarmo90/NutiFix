@@ -98,6 +98,28 @@
   </head>
   <body>
     <noscript>Lehe nägemiseks lülita JavaScript sisse.</noscript>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Staatiline avalehe sisu: Google näeb seda kohe, ilma JS-renderduseta.
+           React asendab selle oma sisuga niipea kui äpp laadib. -->
+      <main style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:900px;margin:0 auto;padding:40px 20px;color:#f8fafc">
+        <h1>Telefonide ja arvutite remont Võrus</h1>
+        <p>Kiire ja usaldusväärne remont — tasuta diagnostika, hind enne tööd. Helista: <a href="tel:+37258530404" style="color:#93c5fd">+372 5853 0404</a></p>
+        <nav aria-label="Teenused">
+          <a href="/telefoni-remont-vorus/" style="color:#93c5fd;margin-right:14px">Telefoni remont Võrus</a>
+          <a href="/arvuti-remont-vorus/" style="color:#93c5fd;margin-right:14px">Arvuti remont Võrus</a>
+          <a href="#pricing" style="color:#93c5fd">Hinnakiri</a>
+        </nav>
+        <h2>Teenused ja hinnad</h2>
+        <ul>
+          <li>Mobiiliteenused: telefoni ekraani vahetus alates 69 €, aku vahetus 45 €</li>
+          <li>Arvuti puhastus ja termopasta vahetus alates 30 €, Windowsi paigaldus 40 €</li>
+          <li>Arvuti Põhipakett 30 €, Arvuti Hoolduspakett 50 €, Arvuti Täispakett 75 €</li>
+          <li>Sülearvuti ekraani vahetus, SSD vahetus, andmete varundus ja taastamine, IT-abi</li>
+        </ul>
+        <p>Diagnostika on tasuta. Varuosa hind sõltub seadme mudelist ja tarnijast — kinnitame selle pärast diagnostikat, enne töö algust.</p>
+        <h2>Asukoht ja lahtiolekuajad</h2>
+        <p>NutiFix OÜ, F. R. Kreutzwaldi 58b, 65610 Võru. E–R 09.00–18.00, L 10.00–18.00, P suletud. E-post: <a href="mailto:info@nutifix.ee" style="color:#93c5fd">info@nutifix.ee</a></p>
+      </main>
+    </div>
   </body>
 </html>
